@@ -1,0 +1,1232 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="robots" content="noindex,nofollow">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Painel SEO & Métricas — Aline Capobiango Imóveis</title>
+  <style>
+    :root {
+      --bg: #f7f4ef;
+      --card: #ffffff;
+      --text: #1c1917;
+      --muted: #57534e;
+      --border: #e5dfd5;
+      --accent: #b4532a;
+      --accent-dark: #8c3d1c;
+      --green: #1e7a34;
+      --green-bg: #e9f6ec;
+      --red: #b42318;
+      --red-bg: #fdeceb;
+      --blue: #175cd3;
+      --blue-bg: #eff4ff;
+      --radius: 12px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, Roboto, Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      padding-bottom: 56px;
+    }
+
+    header {
+      background: #1c1917;
+      color: #ffffff;
+      padding: 22px 24px;
+      border-bottom: 4px solid var(--accent);
+    }
+
+    .header-inner {
+      max-width: 1180px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .brand h1 {
+      font-size: 1.45rem;
+      font-weight: 800;
+      letter-spacing: 0.3px;
+      text-transform: uppercase;
+    }
+
+    .brand h1 span {
+      color: #e07a52;
+    }
+
+    .brand p {
+      font-size: 0.88rem;
+      color: #d6d3d1;
+      margin-top: 3px;
+    }
+
+    .updated-pill {
+      background: #292524;
+      border: 1px solid #44403c;
+      color: #f5f5f4;
+      font-size: 0.8rem;
+      font-weight: 600;
+      padding: 7px 13px;
+      border-radius: 999px;
+    }
+
+    .container {
+      max-width: 1180px;
+      margin: 24px auto 0;
+      padding: 0 20px;
+    }
+
+    .summary-box {
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-left: 5px solid var(--accent);
+      border-radius: var(--radius);
+      padding: 20px 22px;
+      margin-bottom: 22px;
+    }
+
+    .summary-box h2 {
+      font-size: 1.05rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.3px;
+      margin-bottom: 10px;
+    }
+
+    .summary-list {
+      list-style: none;
+      display: grid;
+      gap: 8px;
+      font-size: 0.94rem;
+    }
+
+    .summary-list li {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+    }
+
+    .dot {
+      flex: 0 0 8px;
+      height: 8px;
+      border-radius: 50%;
+      margin-top: 7px;
+    }
+
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    .tabs {
+      display: inline-flex;
+      background: #e9e3d9;
+      padding: 4px;
+      border-radius: 8px;
+      gap: 4px;
+    }
+
+    .tab-btn {
+      border: 0;
+      background: transparent;
+      color: var(--text);
+      font-size: 0.88rem;
+      font-weight: 700;
+      padding: 9px 18px;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .tab-btn.active {
+      background: var(--accent);
+      color: #ffffff;
+    }
+
+    .compare-bar {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 12px 16px;
+      margin-bottom: 20px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+      font-size: 0.88rem;
+    }
+
+    .compare-bar strong {
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+      color: var(--muted);
+    }
+
+    .compare-bar select {
+      padding: 7px 12px;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      font-size: 0.88rem;
+      font-weight: 600;
+      background: #fff;
+      color: var(--text);
+    }
+
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+      gap: 14px;
+      margin-bottom: 24px;
+    }
+
+    .kpi-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .kpi-label {
+      font-size: 0.8rem;
+      font-weight: 800;
+      color: var(--text);
+    }
+
+    .kpi-help {
+      font-size: 0.76rem;
+      color: var(--muted);
+      line-height: 1.35;
+    }
+
+    .kpi-value {
+      font-size: 1.9rem;
+      font-weight: 800;
+      color: var(--text);
+      line-height: 1.1;
+      margin-top: 4px;
+    }
+
+    .kpi-meta {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 6px;
+      font-size: 0.78rem;
+      color: var(--muted);
+      margin-top: 6px;
+      padding-top: 8px;
+      border-top: 1px solid #f0ece5;
+    }
+
+    .kpi-compare {
+      font-size: 0.8rem;
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    .kpi-compare strong {
+      color: var(--text);
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+      padding: 3px 8px;
+      border-radius: 999px;
+      font-size: 0.75rem;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .badge-up {
+      background: var(--green-bg);
+      color: var(--green);
+    }
+
+    .badge-down {
+      background: var(--red-bg);
+      color: var(--red);
+    }
+
+    .badge-neutral {
+      background: #efebe4;
+      color: var(--muted);
+    }
+
+    .badge-info {
+      background: var(--blue-bg);
+      color: var(--blue);
+    }
+
+    .charts-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+      margin-bottom: 24px;
+    }
+
+    @media (max-width: 860px) {
+      .charts-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .panel {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px 22px;
+      margin-bottom: 20px;
+    }
+
+    .panel h2 {
+      font-size: 1rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.3px;
+      margin-bottom: 4px;
+    }
+
+    .panel .subtitle {
+      font-size: 0.82rem;
+      color: var(--muted);
+      margin-bottom: 14px;
+    }
+
+    .chart-wrap {
+      width: 100%;
+      overflow-x: auto;
+    }
+
+    svg.chart {
+      width: 100%;
+      height: 220px;
+      display: block;
+    }
+
+    .legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      font-size: 0.8rem;
+      color: var(--muted);
+      margin-top: 8px;
+    }
+
+    .legend-dot {
+      display: inline-block;
+      width: 10px;
+      height: 10px;
+      border-radius: 3px;
+      margin-right: 5px;
+      vertical-align: middle;
+    }
+
+    .two-col {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    @media (max-width: 860px) {
+      .two-col {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.85rem;
+    }
+
+    .table-scroll {
+      overflow-x: auto;
+    }
+
+    th,
+    td {
+      padding: 10px 12px;
+      text-align: left;
+      border-bottom: 1px solid var(--border);
+    }
+
+    th {
+      font-size: 0.74rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.3px;
+      color: var(--muted);
+      background: #faf7f2;
+    }
+
+    tr:hover td {
+      background: #fcfaf7;
+    }
+
+    .num {
+      text-align: right;
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+
+    .checklist {
+      list-style: none;
+      display: grid;
+      gap: 10px;
+    }
+
+    .checklist li {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 12px 14px;
+      background: #faf7f2;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-size: 0.88rem;
+    }
+
+    details.admin-area {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 14px 20px;
+      margin-top: 24px;
+    }
+
+    details.admin-area summary {
+      cursor: pointer;
+      font-weight: 700;
+      font-size: 0.88rem;
+      color: var(--muted);
+      user-select: none;
+    }
+
+    details.admin-area[open] summary {
+      margin-bottom: 16px;
+      color: var(--text);
+    }
+
+    .admin-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      border: 0;
+      border-radius: 6px;
+      padding: 8px 14px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
+      text-decoration: none;
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #ffffff;
+    }
+
+    .btn-primary:hover {
+      background: var(--accent-dark);
+    }
+
+    .btn-outline {
+      background: #fff;
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+
+    .btn-outline:hover {
+      border-color: #1c1917;
+    }
+
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.55);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      z-index: 100;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal {
+      background: #fff;
+      border-radius: 12px;
+      max-width: 680px;
+      width: 100%;
+      max-height: 90vh;
+      overflow-y: auto;
+      padding: 22px 24px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.25);
+    }
+
+    .modal h2 {
+      font-size: 1.05rem;
+      margin-bottom: 14px;
+      text-transform: uppercase;
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    @media (max-width: 560px) {
+      .form-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .field label {
+      display: block;
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: var(--muted);
+      margin-bottom: 4px;
+      text-transform: uppercase;
+    }
+
+    .field input,
+    .field select,
+    .field textarea {
+      width: 100%;
+      padding: 8px 10px;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      font-size: 0.88rem;
+      font-family: inherit;
+    }
+
+    .field.full {
+      grid-column: 1 / -1;
+    }
+
+    .modal-actions {
+      display: flex;
+      justify-content: flex-end;
+      gap: 8px;
+      margin-top: 18px;
+    }
+
+    .note {
+      font-size: 0.78rem;
+      color: var(--muted);
+      margin-top: 10px;
+    }
+  </style>
+</head>
+
+<body>
+
+  <header>
+    <div class="header-inner">
+      <div class="brand">
+        <h1>Painel SEO <span>Aline Capobiango</span></h1>
+        <p>Visitas reais, Google, Bing/IAs e conversões no WhatsApp — alinecapobiango.com.br</p>
+      </div>
+      <div class="updated-pill">Atualizado em 19/12/2026</div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="summary-box" aria-label="Resumo executivo">
+      <h2>Resumo da semana em 30 segundos</h2>
+      <ul class="summary-list">
+        <li><span class="dot" style="background:var(--green);"></span>
+          <div><strong>Visitas reais voltaram a ser medidas no Clarity:</strong> após ativarmos o modo cookieless
+            alinhado à LGPD, saímos de <strong>0 para 27 visitas humanas reais</strong> nos últimos 3 dias
+            (21 PC / 6 Mobile), com <strong>0% de desistência rápida</strong> e <strong>0 erros de JavaScript</strong>.
+          </div>
+        </li>
+        <li><span class="dot" style="background:var(--green);"></span>
+          <div><strong>SEO técnico limpo (0 alertas e 0 avisos):</strong> limpamos 13 imóveis no catálogo, unificamos
+            bairros duplicados (111 URLs limpas + 6 redirecionamentos 308) e corrigimos 100% das descrições curtas e
+            duplicadas. Hoje temos <strong>41 guias de bairro/compra</strong> e <strong>33 imóveis conferidos</strong>
+            no ar.
+          </div>
+        </li>
+        <li><span class="dot" style="background:var(--accent);"></span>
+          <div><strong>Gatilho de investimento (Cloudflare Workers Paid):</strong> com ~9 visitas/dia hoje e
+            <strong>3 cliques no WhatsApp nos últimos 30 dias</strong>, vale manter o plano gratuito com Cache Rule
+            ativa e só considerar o Workers Paid ($5/mês) quando o site passar de <strong>50–100 visitas/dia</strong>
+            ou houver campanha paga ativa.
+          </div>
+        </li>
+      </ul>
+    </section>
+
+    <div class="toolbar">
+      <div class="tabs" role="tablist" aria-label="Escolha o período">
+        <button class="tab-btn active" data-view="weekly">Comparar semanas</button>
+        <button class="tab-btn" data-view="monthly">Comparar meses</button>
+        <button class="tab-btn" data-view="quarterly">Últimos 3 meses</button>
+      </div>
+    </div>
+
+    <div class="compare-bar">
+      <strong>Comparando:</strong>
+      <select id="selectCurrent" aria-label="Período atual"></select>
+      <span style="color:var(--muted);font-weight:700;">contra</span>
+      <select id="selectPrevious" aria-label="Período anterior"></select>
+      <span id="compareNote" style="margin-left:auto;color:var(--muted);font-size:0.8rem;"></span>
+    </div>
+
+    <section class="kpi-grid" id="kpiGrid"></section>
+
+    <section class="charts-grid">
+      <div class="panel" style="margin-bottom:0;">
+        <h2>Visitas reais e visibilidade no Google</h2>
+        <p class="subtitle">Evolução das visitas humanas no Clarity, páginas indexadas no Google e cliques no WhatsApp
+        </p>
+        <div class="chart-wrap"><svg class="chart" id="chartVisibility" viewBox="0 0 560 220"></svg></div>
+        <div class="legend">
+          <span><i class="legend-dot" style="background:#b4532a;"></i>Visitas reais (Clarity)</span>
+          <span><i class="legend-dot" style="background:#1e7a34;"></i>Páginas no Google</span>
+          <span><i class="legend-dot" style="background:#175cd3;"></i>Cliques WhatsApp (imóveis)</span>
+        </div>
+      </div>
+
+      <div class="panel" style="margin-bottom:0;">
+        <h2>Saúde técnica e experiência do visitante</h2>
+        <p class="subtitle">Menos alertas OpenSEO, menos cliques mortos e zero desistência rápida</p>
+        <div class="chart-wrap"><svg class="chart" id="chartHealth" viewBox="0 0 560 220"></svg></div>
+        <div class="legend">
+          <span><i class="legend-dot" style="background:#1c1917;"></i>Guias no blog</span>
+          <span><i class="legend-dot" style="background:#b42318;"></i>Alertas + Avisos OpenSEO</span>
+          <span><i class="legend-dot" style="background:#d97706;"></i>Cliques sem ação (%)</span>
+        </div>
+      </div>
+    </section>
+
+    <div class="two-col" style="margin-top:20px;">
+      <section class="panel" style="margin-bottom:0;">
+        <h2>Páginas mais acessadas (Clarity · últimos 3 dias)</h2>
+        <p class="subtitle">Leitura ao vivo de pessoas reais (bots excluídos) em 19/12/2026</p>
+        <div class="table-scroll">
+          <table>
+            <thead>
+              <tr>
+                <th>Página do site</th>
+                <th>Tipo</th>
+                <th class="num">Visitas</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><code>/</code> (Página inicial)</td>
+                <td>Home</td>
+                <td class="num"><span class="badge badge-up">16 visitas</span></td>
+              </tr>
+              <tr>
+                <td><code>/blog/financiamento-caixa-volta-redonda-passo-a-passo</code></td>
+                <td>Guia CAIXA</td>
+                <td class="num"><span class="badge badge-info">2 visitas</span></td>
+              </tr>
+              <tr>
+                <td><code>/blog/morar-no-jardim-belvedere-volta-redonda</code></td>
+                <td>Guia Bairro</td>
+                <td class="num"><span class="badge badge-info">2 visitas</span></td>
+              </tr>
+              <tr>
+                <td><code>/blog/morar-no-roma-volta-redonda</code></td>
+                <td>Guia Bairro</td>
+                <td class="num"><span class="badge badge-info">2 visitas</span></td>
+              </tr>
+              <tr>
+                <td><code>/blog/morar-no-santa-teresa-volta-redonda</code></td>
+                <td>Guia Bairro</td>
+                <td class="num"><span class="badge badge-info">2 visitas</span></td>
+              </tr>
+              <tr>
+                <td><code>/blog/morar-no-volta-grande-volta-redonda</code></td>
+                <td>Guia Bairro</td>
+                <td class="num"><span class="badge badge-info">2 visitas</span></td>
+              </tr>
+              <tr>
+                <td><code>/imoveis</code> (Catálogo completo)</td>
+                <td>Catálogo</td>
+                <td class="num"><span class="badge badge-neutral">1 visita</span></td>
+              </tr>
+              <tr>
+                <td><code>/imoveis/venda/volta-redonda</code></td>
+                <td>Faceta VR</td>
+                <td class="num"><span class="badge badge-neutral">1 visita</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="panel" style="margin-bottom:0;">
+        <h2>O que fizemos e próximos passos</h2>
+        <p class="subtitle">Acompanhamento direto do plano de crescimento de alinecapobiango.com.br</p>
+        <ul class="checklist">
+          <li><span class="badge badge-up">Feito</span>
+            <div><strong>Auditoria OpenSEO 100% aplicada (PR #153):</strong> 0 warnings e 0 avisos informativos; 13
+              imóveis higienizados no Supabase; 6 redirecionamentos 308 ativos e Acessibilidade 100.</div>
+          </li>
+          <li><span class="badge badge-up">Feito</span>
+            <div><strong>Microsoft Clarity destravado:</strong> modo Consent V2 cookieless pós-LCP subiu a visibilidade
+              de 0 para <strong>27 visitas humanas reais</strong> em 3 dias (87s tempo médio, 0% rage/quickback).</div>
+          </li>
+          <li><span class="badge badge-up">Feito</span>
+            <div><strong>Site enviado para IAs e Bing:</strong> <code>llms.txt</code>, <code>llms-full.txt</code> (41
+              guias) e IndexNow submetidos com <strong>HTTP 200 OK</strong>.</div>
+          </li>
+          <li><span class="badge badge-info">Próximo</span>
+            <div><strong>Ativar Cache Rule gratuita na Cloudflare:</strong> faz o HTML público responder da borda
+              (<code>CF-Cache-Status: HIT</code>) sem custo mensal e reduzindo o uso de CPU do Worker.</div>
+          </li>
+          <li><span class="badge badge-info">Próximo</span>
+            <div><strong>Conectar OAuth do Google Search Console no <code>vault.sh</code>:</strong> para puxar cliques,
+              impressões e palavras-chave da Zona de Tiro automaticamente toda semana.</div>
+          </li>
+        </ul>
+      </section>
+    </div>
+
+    <!-- Área técnica recolhida para manter a visão executiva limpa -->
+    <details class="admin-area">
+      <summary>Área técnica (uso interno — atualizar registros, backup e links das ferramentas)</summary>
+      <div class="admin-toolbar">
+        <button class="btn btn-primary" id="btnAddSnapshot">+ Novo registro</button>
+        <button class="btn btn-outline" id="btnExport">Exportar JSON</button>
+        <button class="btn btn-outline" id="btnImport">Importar JSON</button>
+        <input type="file" id="importFile" accept=".json" hidden>
+        <a class="btn btn-outline"
+          href="https://search.google.com/search-console?resource_id=https%3A%2F%2Falinecapobiango.com.br%2F"
+          target="_blank" rel="noopener">Abrir GSC ↗</a>
+        <a class="btn btn-outline"
+          href="https://www.bing.com/webmasters/home?siteUrl=https%3A%2F%2Falinecapobiango.com.br%2F" target="_blank"
+          rel="noopener">Abrir Bing/IA ↗</a>
+        <a class="btn btn-outline" href="https://clarity.microsoft.com/projects/view/ylao494gz1/dashboard"
+          target="_blank" rel="noopener">Abrir Clarity ↗</a>
+        <a class="btn btn-outline" href="https://analytics.google.com/" target="_blank" rel="noopener">Abrir GA4 ↗</a>
+        <a class="btn btn-outline" href="https://alinecapobiango.com.br/" target="_blank" rel="noopener">Abrir Site ↗</a>
+      </div>
+      <div class="table-scroll">
+        <table>
+          <thead>
+            <tr>
+              <th>Período</th>
+              <th>Tipo</th>
+              <th class="num">Visitas (Clarity)</th>
+              <th class="num">Págs Google</th>
+              <th class="num">Imp. GSC/dia</th>
+              <th class="num">WhatsApp</th>
+              <th class="num">Dead Clicks</th>
+              <th class="num">Quick Backs</th>
+              <th class="num">Avisos SEO</th>
+              <th class="num">Guias</th>
+              <th class="num">Imóveis</th>
+              <th>Ações</th>
+            </tr>
+          </thead>
+          <tbody id="historyBody"></tbody>
+        </table>
+      </div>
+      <p class="note">Nota: este painel não aparece no Google (<code>noindex,nofollow</code>) e fica separado do site
+        principal da Aline. Edições feitas aqui ficam salvas no seu navegador; para atualizar os números oficiais para
+        todos que têm o link, basta pedir no chat.</p>
+    </details>
+  </main>
+
+  <!-- Modal Novo/Editar Registro -->
+  <div class="modal-backdrop" id="modalBackdrop" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal">
+      <h2 id="modalTitle">Novo registro</h2>
+      <form id="snapshotForm">
+        <input type="hidden" id="editIndex" value="-1">
+        <div class="form-grid">
+          <div class="field"><label for="fDate">Data</label><input type="date" id="fDate" required></div>
+          <div class="field"><label for="fLabel">Rótulo</label><input type="text" id="fLabel"
+              placeholder="Ex: Semana atual (21–27/12)" required></div>
+          <div class="field">
+            <label for="fType">Tipo</label>
+            <select id="fType">
+              <option value="weekly">Semanal</option>
+              <option value="monthly">Mensal</option>
+              <option value="quarterly">Últimos 3 meses</option>
+            </select>
+          </div>
+          <div class="field"><label for="fClaritySessions">Visitas reais (Clarity)</label><input type="number"
+              id="fClaritySessions" min="0" value="0"></div>
+          <div class="field"><label for="fIndexed">Páginas no Google</label><input type="number" id="fIndexed" min="0"
+              value="51"></div>
+          <div class="field"><label for="fGscImpDay">Impressões GSC / dia</label><input type="number" id="fGscImpDay"
+              min="0" value="0"></div>
+          <div class="field"><label for="fWhatsappClicks">Cliques WhatsApp (imóveis)</label><input type="number"
+              id="fWhatsappClicks" min="0" value="0"></div>
+          <div class="field"><label for="fLeads">Leads formulário (Avaliar/Vender)</label><input type="number"
+              id="fLeads" min="0" value="0"></div>
+          <div class="field"><label for="fDeadClicks">Cliques sem ação (%)</label><input type="number" id="fDeadClicks"
+              min="0" max="100" step="0.01" value="0"></div>
+          <div class="field"><label for="fQuickBacks">Desistência rápida (%)</label><input type="number"
+              id="fQuickBacks" min="0" max="100" step="0.01" value="0"></div>
+          <div class="field"><label for="fActiveTime">Tempo ativo médio (s)</label><input type="number" id="fActiveTime"
+              min="0" value="33"></div>
+          <div class="field"><label for="fSeoAlerts">Alertas + Avisos OpenSEO</label><input type="number"
+              id="fSeoAlerts" min="0" value="0"></div>
+          <div class="field"><label for="fArticles">Guias publicados no blog</label><input type="number" id="fArticles"
+              min="0" value="41"></div>
+          <div class="field"><label for="fProperties">Imóveis ativos no catálogo</label><input type="number"
+              id="fProperties" min="0" value="33"></div>
+          <div class="field full"><label for="fNotes">Resumo curto</label><textarea id="fNotes" rows="2"></textarea>
+          </div>
+        </div>
+        <div class="modal-actions">
+          <button type="button" class="btn btn-outline" id="btnCancelModal">Cancelar</button>
+          <button type="submit" class="btn btn-primary">Salvar</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const STORAGE_KEY = 'aline_seo_metrics_dashboard_v1';
+
+      const DEFAULT_DATA = [
+        {
+          date: '2026-09-03',
+          label: 'Início (Set/2026)',
+          type: 'quarterly',
+          claritySessions: 0, indexed: 8, gscImpDay: 21,
+          whatsappClicks: 0, leads: 0,
+          deadClicks: 0, quickBacks: 0, activeTime: 0,
+          seoAlerts: 128, articles: 16, properties: 18,
+          notes: 'Lançamento inicial do domínio alinecapobiango.com.br.'
+        },
+        {
+          date: '2026-12-19',
+          label: 'Últimos 90 dias (até 19/12)',
+          type: 'quarterly',
+          claritySessions: 27, indexed: 51, gscImpDay: 58,
+          whatsappClicks: 9, leads: 1,
+          deadClicks: 7.41, quickBacks: 0, activeTime: 33,
+          seoAlerts: 0, articles: 41, properties: 33,
+          notes: 'Indexação +537%, 0 alertas/avisos OpenSEO e Clarity medindo visitas reais.'
+        },
+        {
+          date: '2026-10-22',
+          label: 'Outubro/2026 (export GSC)',
+          type: 'monthly',
+          claritySessions: 0, indexed: 51, gscImpDay: 58,
+          whatsappClicks: 4, leads: 1,
+          deadClicks: 0, quickBacks: 0, activeTime: 0,
+          seoAlerts: 12, articles: 34, properties: 33,
+          notes: 'Pico de 138 impressões/dia em 08/10 e 51 páginas indexadas.'
+        },
+        {
+          date: '2026-12-19',
+          label: 'Dezembro/2026 (parcial)',
+          type: 'monthly',
+          claritySessions: 27, indexed: 51, gscImpDay: 58,
+          whatsappClicks: 3, leads: 0,
+          deadClicks: 7.41, quickBacks: 0, activeTime: 33,
+          seoAlerts: 0, articles: 41, properties: 33,
+          notes: 'Auditoria OpenSEO aplicada (PR #153): 0 warnings, 0 info, Clarity ativo.'
+        },
+        {
+          date: '2026-12-13',
+          label: 'Semana anterior (até 13/12)',
+          type: 'weekly',
+          claritySessions: 0, indexed: 51, gscImpDay: 58,
+          whatsappClicks: 0, leads: 0,
+          deadClicks: 0, quickBacks: 0, activeTime: 0,
+          seoAlerts: 12, articles: 41, properties: 33,
+          notes: 'Antes do PR #153: Clarity bloqueado por opt-in estrito e 12 avisos OpenSEO.'
+        },
+        {
+          date: '2026-12-19',
+          label: 'Semana atual (14–19/12)',
+          type: 'weekly',
+          claritySessions: 27, indexed: 51, gscImpDay: 58,
+          whatsappClicks: 0, leads: 0,
+          deadClicks: 7.41, quickBacks: 0, activeTime: 33,
+          seoAlerts: 0, articles: 41, properties: 33,
+          notes: '27 visitas reais nos últimos 3 dias (Clarity), 0 alertas/avisos OpenSEO e 0% desistência rápida.'
+        }
+      ];
+
+      function loadData() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (raw) {
+            const parsed = JSON.parse(raw);
+            if (Array.isArray(parsed) && parsed.length > 0) return parsed;
+          }
+        } catch (_) { }
+        return DEFAULT_DATA.slice();
+      }
+      function saveData(d) { localStorage.setItem(STORAGE_KEY, JSON.stringify(d)); }
+
+      let data = loadData();
+      let currentView = 'weekly';
+
+      function filteredData() {
+        return data
+          .map((item, idx) => ({ ...item, _idx: idx }))
+          .filter((item) => item.type === currentView)
+          .sort((a, b) => a.date.localeCompare(b.date) || a.label.localeCompare(b.label));
+      }
+
+      function formatDelta(cur, prev, { lowerIsBetter = false, suffix = '', unit = '', decimals = 0 } = {}) {
+        if (prev === undefined || prev === null || isNaN(prev)) return { cls: 'badge-neutral', text: '—' };
+        const diff = +(cur - prev).toFixed(decimals);
+        if (diff === 0) return { cls: 'badge-neutral', text: 'Sem alteração' };
+        const good = lowerIsBetter ? diff < 0 : diff > 0;
+        const arrow = diff > 0 ? '▲' : '▼';
+        const numStr = Math.abs(diff).toLocaleString('pt-BR', { minimumFractionDigits: decimals, maximumFractionDigits: decimals });
+        const sign = diff > 0 ? '+' : '-';
+        const pct = prev > 0 ? ` (${sign}${Math.abs(((diff / prev) * 100)).toFixed(0)}%)` : '';
+        return {
+          cls: good ? 'badge-up' : 'badge-down',
+          text: `${arrow} ${sign}${numStr}${unit || suffix}${pct}`
+        };
+      }
+
+      function renderSelectors(list) {
+        const selCur = document.getElementById('selectCurrent');
+        const selPrev = document.getElementById('selectPrevious');
+        selCur.innerHTML = '';
+        selPrev.innerHTML = '';
+        list.forEach((item, i) => {
+          selCur.add(new Option(item.label, i));
+          selPrev.add(new Option(item.label, i));
+        });
+        if (list.length >= 2) {
+          selCur.value = list.length - 1;
+          selPrev.value = list.length - 2;
+        } else if (list.length === 1) {
+          selCur.value = 0;
+          selPrev.value = 0;
+        }
+      }
+
+      function renderKPIs(cur, prev) {
+        const grid = document.getElementById('kpiGrid');
+        const cards = [
+          {
+            label: 'Visitas reais (Clarity)',
+            help: 'Pessoas reais detectadas (robôs excluídos · janela de 3 dias)',
+            value: (cur.claritySessions || 0).toLocaleString('pt-BR'),
+            delta: cur.claritySessions > 0 && (prev?.claritySessions || 0) === 0
+              ? { cls: 'badge-up', text: `▲ +${cur.claritySessions} (medição ativa!)` }
+              : formatDelta(cur.claritySessions, prev?.claritySessions),
+            compare: `Antes: ${prev?.claritySessions ?? 0} → Agora: <strong>${cur.claritySessions || 0}</strong> · Tempo ativo: ${cur.activeTime || 0}s`
+          },
+          {
+            label: 'Páginas visíveis no Google',
+            help: 'URLs já indexadas e exibidas pelo Google',
+            value: (cur.indexed || 0).toLocaleString('pt-BR'),
+            delta: formatDelta(cur.indexed, prev?.indexed),
+            compare: `Antes: ${prev?.indexed ?? 0} → Agora: <strong>${cur.indexed || 0}</strong> · Impressões/dia: ~${cur.gscImpDay || 0}`
+          },
+          {
+            label: 'Cliques no WhatsApp (Imóveis)',
+            help: 'Interessados que clicaram no WhatsApp em anúncios de imóveis',
+            value: (cur.whatsappClicks || 0).toLocaleString('pt-BR'),
+            delta: formatDelta(cur.whatsappClicks, prev?.whatsappClicks),
+            compare: `Antes: ${prev?.whatsappClicks ?? 0} → Agora: <strong>${cur.whatsappClicks || 0}</strong> · Leads form: ${cur.leads || 0}`
+          },
+          {
+            label: 'Alertas + Avisos OpenSEO',
+            help: 'Problemas de título, descrição, alt text ou tags (ideal: 0)',
+            value: (cur.seoAlerts ?? 0).toLocaleString('pt-BR'),
+            delta: formatDelta(cur.seoAlerts, prev?.seoAlerts, { lowerIsBetter: true }),
+            compare: `Antes: ${prev?.seoAlerts ?? 0} → Agora: <strong>${cur.seoAlerts ?? 0}</strong>`
+          },
+          {
+            label: 'Desistência rápida (Quick Backs)',
+            help: 'Visitantes que voltaram imediatamente após clicar (menor é melhor)',
+            value: `${(cur.quickBacks ?? 0).toFixed(1).replace('.', ',')}%`,
+            delta: formatDelta(cur.quickBacks, prev?.quickBacks, { lowerIsBetter: true, unit: ' p.p.', decimals: 1 }),
+            compare: `Antes: ${(prev?.quickBacks ?? 0).toFixed(1).replace('.', ',')}% → Agora: <strong>${(cur.quickBacks ?? 0).toFixed(1).replace('.', ',')}%</strong>`
+          },
+          {
+            label: 'Cliques sem ação (Dead Clicks)',
+            help: 'Visitantes que clicaram em elemento não clicável (ideal: <10%)',
+            value: `${(cur.deadClicks ?? 0).toFixed(1).replace('.', ',')}%`,
+            delta: formatDelta(cur.deadClicks, prev?.deadClicks, { lowerIsBetter: true, unit: ' p.p.', decimals: 1 }),
+            compare: `Antes: ${(prev?.deadClicks ?? 0).toFixed(1).replace('.', ',')}% → Agora: <strong>${(cur.deadClicks ?? 0).toFixed(1).replace('.', ',')}%</strong>`
+          },
+          {
+            label: 'Guias publicados no blog',
+            help: 'Guias de bairros de Volta Redonda, CAIXA e compra/venda',
+            value: (cur.articles || 0).toLocaleString('pt-BR'),
+            delta: formatDelta(cur.articles, prev?.articles),
+            compare: `Antes: ${prev?.articles ?? 0} → Agora: <strong>${cur.articles || 0}</strong>`
+          },
+          {
+            label: 'Imóveis ativos no catálogo',
+            help: 'Casas, apartamentos e terrenos conferidos pela Aline',
+            value: (cur.properties || 0).toLocaleString('pt-BR'),
+            delta: formatDelta(cur.properties, prev?.properties),
+            compare: `Antes: ${prev?.properties ?? 0} → Agora: <strong>${cur.properties || 0}</strong>`
+          }
+        ];
+
+        grid.innerHTML = cards.map((c) => `
+      <div class="kpi-card">
+        <div class="kpi-label">${c.label}</div>
+        <div class="kpi-help">${c.help}</div>
+        <div class="kpi-value">${c.value}</div>
+        <div class="kpi-meta">
+          <span class="badge ${c.delta.cls}">${c.delta.text}</span>
+          <span class="kpi-compare">${c.compare}</span>
+        </div>
+      </div>
+    `).join('');
+
+        document.getElementById('compareNote').textContent = cur.notes ? cur.notes : '';
+      }
+
+      function drawBarChart(svgId, labels, series) {
+        const svg = document.getElementById(svgId);
+        const W = 560, H = 220;
+        const pad = { top: 22, right: 20, bottom: 38, left: 44 };
+        const innerW = W - pad.left - pad.right;
+        const innerH = H - pad.top - pad.bottom;
+
+        const maxVal = Math.max(10, ...series.flatMap((s) => s.values));
+        const niceMax = Math.ceil(maxVal * 1.15);
+
+        let out = '';
+        for (let i = 0; i <= 4; i++) {
+          const y = pad.top + innerH - (innerH * i) / 4;
+          const val = Math.round((niceMax * i) / 4);
+          out += `<line x1="${pad.left}" y1="${y}" x2="${W - pad.right}" y2="${y}" stroke="#ece6dc" stroke-width="1"/>`;
+          out += `<text x="${pad.left - 6}" y="${y + 4}" text-anchor="end" font-size="10" fill="#78716c">${val}</text>`;
+        }
+
+        const groupW = innerW / Math.max(1, labels.length);
+        const barGap = 5;
+        const barW = Math.min(34, Math.max(10, (groupW - 24 - barGap * (series.length - 1)) / series.length));
+
+        labels.forEach((lbl, gi) => {
+          const groupCenter = pad.left + gi * groupW + groupW / 2;
+          const totalBarsW = series.length * barW + (series.length - 1) * barGap;
+          const startX = groupCenter - totalBarsW / 2;
+
+          series.forEach((s, si) => {
+            const v = s.values[gi] || 0;
+            const h = (v / niceMax) * innerH;
+            const x = startX + si * (barW + barGap);
+            const y = pad.top + innerH - h;
+            out += `<rect x="${x.toFixed(1)}" y="${y.toFixed(1)}" width="${barW.toFixed(1)}" height="${Math.max(2, h).toFixed(1)}" rx="3" fill="${s.color}">
+          <title>${lbl} — ${s.name}: ${v}</title>
+        </rect>`;
+            if (v > 0) {
+              out += `<text x="${(x + barW / 2).toFixed(1)}" y="${(y - 5).toFixed(1)}" text-anchor="middle" font-size="10" font-weight="700" fill="${s.color}">${v}</text>`;
+            }
+          });
+
+          const shortLbl = lbl.replace(/\s*\(.*\)$/, '');
+          out += `<text x="${groupCenter.toFixed(1)}" y="${H - 14}" text-anchor="middle" font-size="11" font-weight="600" fill="#44403c">${shortLbl}</text>`;
+        });
+
+        svg.innerHTML = out;
+      }
+
+      function renderTable() {
+        const tbody = document.getElementById('historyBody');
+        const sorted = data.map((item, idx) => ({ ...item, _idx: idx })).sort((a, b) => b.date.localeCompare(a.date));
+        const typeLabel = { weekly: 'Semanal', monthly: 'Mensal', quarterly: '90d' };
+        tbody.innerHTML = sorted.map((r) => `
+      <tr>
+        <td><strong>${r.label}</strong></td>
+        <td>${typeLabel[r.type] || r.type}</td>
+        <td class="num">${r.claritySessions}</td>
+        <td class="num">${r.indexed}</td>
+        <td class="num">${r.gscImpDay}</td>
+        <td class="num">${r.whatsappClicks}</td>
+        <td class="num">${Number(r.deadClicks).toFixed(1)}%</td>
+        <td class="num">${Number(r.quickBacks).toFixed(1)}%</td>
+        <td class="num">${r.seoAlerts}</td>
+        <td class="num">${r.articles}</td>
+        <td class="num">${r.properties}</td>
+        <td>
+          <button class="btn btn-outline" style="padding:3px 8px;font-size:0.74rem;" data-edit="${r._idx}">Editar</button>
+          <button class="btn btn-outline" style="padding:3px 8px;font-size:0.74rem;color:#b42318;" data-del="${r._idx}">×</button>
+        </td>
+      </tr>
+    `).join('');
+      }
+
+      function render() {
+        const list = filteredData();
+        renderSelectors(list);
+        if (list.length > 0) {
+          const curIdx = Number(document.getElementById('selectCurrent').value) || list.length - 1;
+          const prevIdx = Number(document.getElementById('selectPrevious').value) || Math.max(0, list.length - 2);
+          renderKPIs(list[curIdx], list[prevIdx]);
+          const labels = list.map((d) => d.label);
+          drawBarChart('chartVisibility', labels, [
+            { name: 'Visitas reais (Clarity)', color: '#b4532a', values: list.map((d) => d.claritySessions) },
+            { name: 'Páginas no Google', color: '#1e7a34', values: list.map((d) => d.indexed) },
+            { name: 'Cliques WhatsApp', color: '#175cd3', values: list.map((d) => d.whatsappClicks) }
+          ]);
+          drawBarChart('chartHealth', labels, [
+            { name: 'Guias no blog', color: '#1c1917', values: list.map((d) => d.articles) },
+            { name: 'Alertas OpenSEO', color: '#b42318', values: list.map((d) => d.seoAlerts) },
+            { name: 'Cliques sem ação (%)', color: '#d97706', values: list.map((d) => Math.round(d.deadClicks)) }
+          ]);
+        }
+        renderTable();
+      }
+
+      document.querySelectorAll('.tab-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('.tab-btn').forEach((b) => b.classList.remove('active'));
+          btn.classList.add('active');
+          currentView = btn.dataset.view;
+          render();
+        });
+      });
+
+      ['selectCurrent', 'selectPrevious'].forEach((id) => {
+        document.getElementById(id).addEventListener('change', () => {
+          const list = filteredData();
+          const cur = list[Number(document.getElementById('selectCurrent').value)];
+          const prev = list[Number(document.getElementById('selectPrevious').value)];
+          if (cur) renderKPIs(cur, prev);
+        });
+      });
+
+      const backdrop = document.getElementById('modalBackdrop');
+      const form = document.getElementById('snapshotForm');
+      function openModal(idx = -1) {
+        document.getElementById('editIndex').value = idx;
+        document.getElementById('modalTitle').textContent = idx >= 0 ? 'Editar registro' : 'Novo registro';
+        if (idx >= 0) {
+          const r = data[idx];
+          fDate.value = r.date; fLabel.value = r.label; fType.value = r.type;
+          fClaritySessions.value = r.claritySessions; fIndexed.value = r.indexed; fGscImpDay.value = r.gscImpDay;
+          fWhatsappClicks.value = r.whatsappClicks; fLeads.value = r.leads || 0;
+          fDeadClicks.value = r.deadClicks; fQuickBacks.value = r.quickBacks; fActiveTime.value = r.activeTime || 0;
+          fSeoAlerts.value = r.seoAlerts; fArticles.value = r.articles; fProperties.value = r.properties;
+          fNotes.value = r.notes || '';
+        } else {
+          form.reset();
+          fDate.value = new Date().toISOString().slice(0, 10);
+          fType.value = currentView;
+          fIndexed.value = 51;
+          fArticles.value = 41;
+          fProperties.value = 33;
+          fSeoAlerts.value = 0;
+        }
+        backdrop.classList.add('open');
+      }
+      document.getElementById('btnAddSnapshot').addEventListener('click', () => openModal(-1));
+      document.getElementById('btnCancelModal').addEventListener('click', () => backdrop.classList.remove('open'));
+      backdrop.addEventListener('click', (e) => { if (e.target === backdrop) backdrop.classList.remove('open'); });
+
+      form.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const record = {
+          date: fDate.value, label: fLabel.value.trim(), type: fType.value,
+          claritySessions: Number(fClaritySessions.value) || 0,
+          indexed: Number(fIndexed.value) || 0,
+          gscImpDay: Number(fGscImpDay.value) || 0,
+          whatsappClicks: Number(fWhatsappClicks.value) || 0,
+          leads: Number(fLeads.value) || 0,
+          deadClicks: Number(fDeadClicks.value) || 0,
+          quickBacks: Number(fQuickBacks.value) || 0,
+          activeTime: Number(fActiveTime.value) || 0,
+          seoAlerts: Number(fSeoAlerts.value) || 0,
+          articles: Number(fArticles.value) || 0,
+          properties: Number(fProperties.value) || 0,
+          notes: fNotes.value.trim()
+        };
+        const idx = Number(document.getElementById('editIndex').value);
+        if (idx >= 0) data[idx] = record;
+        else data.push(record);
+        saveData(data);
+        currentView = record.type;
+        document.querySelectorAll('.tab-btn').forEach((b) => b.classList.toggle('active', b.dataset.view === currentView));
+        backdrop.classList.remove('open');
+        render();
+      });
+
+      document.getElementById('historyBody').addEventListener('click', (e) => {
+        const edit = e.target.closest('[data-edit]');
+        const del = e.target.closest('[data-del]');
+        if (edit) openModal(Number(edit.dataset.edit));
+        if (del) {
+          const idx = Number(del.dataset.del);
+          if (confirm(`Remover "${data[idx].label}"?`)) {
+            data.splice(idx, 1);
+            saveData(data);
+            render();
+          }
+        }
+      });
+
+      document.getElementById('btnExport').addEventListener('click', () => {
+        const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' });
+        const a = document.createElement('a');
+        a.href = URL.createObjectURL(blob);
+        a.download = `painel-seo-aline-${new Date().toISOString().slice(0, 10)}.json`;
+        a.click();
+        URL.revokeObjectURL(a.href);
+      });
+
+      document.getElementById('btnImport').addEventListener('click', () => document.getElementById('importFile').click());
+      document.getElementById('importFile').addEventListener('change', (e) => {
+        const file = e.target.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = () => {
+          try {
+            const parsed = JSON.parse(reader.result);
+            if (Array.isArray(parsed)) {
+              data = parsed; saveData(data); render();
+              alert('Dados importados com sucesso!');
+            }
+          } catch (err) { alert('JSON inválido: ' + err.message); }
+        };
+        reader.readAsText(file);
+      });
+
+      render();
+    })();
+  </script>
+</body>
+
+</html>
