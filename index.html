@@ -574,11 +574,13 @@
           </div>
         </li>
         <li><span class="dot" style="background:var(--green);"></span>
-          <div><strong>OpenSEO 100/100 e cache de borda ativo (PR #155 · custo $0):</strong> implementamos cache explícito
-            na borda via <code>caches.default</code> no Worker Cloudflare (<code>X-Edge-Cache: HIT</code>), derrubando a
-            Home de 1,59s para <strong>139 ms</strong> e zerando os 14 erros 500/503 (<strong>111/111 URLs</strong>,
-            0 críticos, 0 alertas, 0 avisos). No Lighthouse Mobile em produção: <strong>Acessibilidade 100/100</strong>
-            e <strong>SEO 100/100</strong> nas 4 rotas principais (LCP 3,0s na Home — ainda acima da meta de 2,5s).
+          <div><strong>OpenSEO 100/100, cache de borda HIT e TBT reduzido (PR #155 + PR #157 · custo $0):</strong>
+            cache explícito via <code>caches.default</code> ativo nas rotas públicas, <code>/manifest.webmanifest</code> e
+            <code>/robots.txt</code> (<strong>41–73 ms</strong> no <code>HIT</code>), zerando os 14 erros 500/503
+            (<strong>111/111 URLs</strong>, 0 críticos, 0 alertas, 0 avisos) e os erros de console da Home. Com
+            <code>gtag.js</code> adiado e slides 2–3 pós-LCP, o Lighthouse Mobile cravou <strong>A11y 100</strong>,
+            <strong>SEO 100</strong> e <strong>CLS 0</strong> nas 4 rotas (<code>/sobre</code> Perf 86 / LCP 2,8s;
+            <code>/blog/*</code> Perf 78; <code>/imoveis</code> Perf 71; Home Perf 68 / LCP 4,2s em medição única).
           </div>
         </li>
         <li><span class="dot" style="background:var(--accent);"></span>
@@ -712,12 +714,19 @@
           <li><span class="badge badge-up">Feito</span>
             <div><strong>Cache de borda explícito no Worker (PR #155 · OpenSEO 100/100):</strong>
               <code>caches.default</code> ativo nas rotas públicas (<code>X-Edge-Cache: HIT</code>, 0 erros 500/503 em
-              111 URLs, Home 1,59s → 139 ms, <code>/painel</code> e <code>/api</code> em <code>BYPASS</code>), a custo
-              $0/mês. Lighthouse produção: A11y 100/100 e SEO 100/100.</div>
+              111 URLs, Home 1,59s → 48 ms quente, <code>/painel</code> e <code>/api</code> em <code>BYPASS</code>), a custo
+              $0/mês.</div>
+          </li>
+          <li><span class="badge badge-up">Feito</span>
+            <div><strong>TBT reduzido e console zerado (PR #157):</strong> <code>/manifest.webmanifest</code> e
+              <code>/robots.txt</code> em <code>HIT</code> (<code>ConsoleErrs=0</code>), <code>gtag.js</code> adiado e
+              slides 2–3 pós-LCP. Lighthouse produção: A11y 100, SEO 100, CLS 0 e BP 79 nas 4 rotas; TBT −60 a −530 ms
+              (<code>/sobre</code> Perf 86, <code>/blog/*</code> 78, <code>/imoveis</code> 71, <code>/</code> 68).</div>
           </li>
           <li><span class="badge badge-info">Próximo</span>
-            <div><strong>Reduzir LCP/TBT mobile em produção:</strong> Home está em LCP 3,0s (meta ≤ 2,5s) e
-              <code>/imoveis</code> em 4,9s no Lighthouse Mobile 4G lento; investigar peso de imagens LCP e TBT (420–880 ms).</div>
+            <div><strong>Otimizar LCP mobile da Home e de <code>/imoveis</code> (opcional):</strong> em medição única,
+              Home oscilou em LCP 4,2s (slide 1 com 163 KB via <code>/_next/image</code>) e <code>/imoveis</code> em 4,7s;
+              só priorizar após volume real de acessos justificar.</div>
           </li>
           <li><span class="badge badge-info">Próximo</span>
             <div><strong>Conectar OAuth do Google Search Console no <code>vault.sh</code>:</strong> para puxar cliques,
@@ -826,7 +835,7 @@
 
   <script>
     (function () {
-      const STORAGE_KEY = 'aline_seo_metrics_dashboard_v2';
+      const STORAGE_KEY = 'aline_seo_metrics_dashboard_v3';
 
       const DEFAULT_DATA = [
         {
@@ -847,7 +856,7 @@
           whatsappClicks: 9, leads: 1,
           deadClicks: 7.41, quickBacks: 0, activeTime: 33,
           seoAlerts: 0, articles: 41, properties: 33,
-          notes: 'Indexação +537%, OpenSEO 100/100 (PR #155 cache de borda HIT), A11y/SEO 100/100 e Clarity ativo.'
+          notes: 'Indexação +537%, OpenSEO 100/100 (PR #155 + PR #157), HIT 41–73 ms, A11y/SEO 100, CLS 0 e Clarity ativo.'
         },
         {
           date: '2026-10-22',
@@ -867,7 +876,7 @@
           whatsappClicks: 3, leads: 0,
           deadClicks: 7.41, quickBacks: 0, activeTime: 33,
           seoAlerts: 0, articles: 41, properties: 33,
-          notes: 'PR #153 + PR #155: OpenSEO 100/100 (0 críticos/alertas/avisos), cache de borda HIT, A11y/SEO 100/100.'
+          notes: 'PR #153 + PR #155 + PR #157: OpenSEO 100/100, HIT 41–73 ms, ConsoleErrs=0, TBT −60 a −530 ms, A11y/SEO 100, CLS 0.'
         },
         {
           date: '2026-12-13',
@@ -887,7 +896,7 @@
           whatsappClicks: 0, leads: 0,
           deadClicks: 7.41, quickBacks: 0, activeTime: 33,
           seoAlerts: 0, articles: 41, properties: 33,
-          notes: 'OpenSEO 100/100 (111 URLs, 0 erros) com cache de borda HIT (PR #155); Lighthouse A11y 100 / SEO 100 (LCP Home 3,0s).'
+          notes: 'PR #155 + PR #157: OpenSEO 100/100, manifest/robots HIT, ConsoleErrs=0, TBT −60 a −530 ms; LH Perf /sobre 86, /blog 78, /imoveis 71, / 68 (A11y/SEO 100, CLS 0).'
         }
       ];
 
