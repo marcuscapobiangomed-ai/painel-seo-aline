@@ -559,7 +559,7 @@
         <h1>Painel SEO <span>Aline Capobiango</span></h1>
         <p>Visitas reais, Google, Bing/IAs e conversões no WhatsApp — alinecapobiango.com.br</p>
       </div>
-      <div class="updated-pill">Atualizado em 19/12/2026</div>
+      <div class="updated-pill">Atualizado em 21/12/2026</div>
     </div>
   </header>
 
@@ -574,17 +574,18 @@
           </div>
         </li>
         <li><span class="dot" style="background:var(--green);"></span>
-          <div><strong>SEO técnico limpo (0 alertas e 0 avisos):</strong> limpamos 13 imóveis no catálogo, unificamos
-            bairros duplicados (111 URLs limpas + 6 redirecionamentos 308) e corrigimos 100% das descrições curtas e
-            duplicadas. Hoje temos <strong>41 guias de bairro/compra</strong> e <strong>33 imóveis conferidos</strong>
-            no ar.
+          <div><strong>OpenSEO 100/100 e cache de borda ativo (PR #155 · custo $0):</strong> implementamos cache explícito
+            na borda via <code>caches.default</code> no Worker Cloudflare (<code>X-Edge-Cache: HIT</code>), derrubando a
+            Home de 1,59s para <strong>139 ms</strong> e zerando os 14 erros 500/503 (<strong>111/111 URLs</strong>,
+            0 críticos, 0 alertas, 0 avisos). No Lighthouse Mobile em produção: <strong>Acessibilidade 100/100</strong>
+            e <strong>SEO 100/100</strong> nas 4 rotas principais (LCP 3,0s na Home — ainda acima da meta de 2,5s).
           </div>
         </li>
         <li><span class="dot" style="background:var(--accent);"></span>
           <div><strong>Gatilho de investimento (Cloudflare Workers Paid):</strong> com ~9 visitas/dia hoje e
-            <strong>3 cliques no WhatsApp nos últimos 30 dias</strong>, vale manter o plano gratuito com Cache Rule
-            ativa e só considerar o Workers Paid ($5/mês) quando o site passar de <strong>50–100 visitas/dia</strong>
-            ou houver campanha paga ativa.
+            <strong>3 cliques no WhatsApp nos últimos 30 dias</strong>, o cache de borda explícito mantém o plano
+            gratuito ($0/mês) atendendo com folga. Só considerar Workers Paid ($5/mês) quando passar de
+            <strong>50–100 visitas/dia</strong> ou houver campanha paga ativa.
           </div>
         </li>
       </ul>
@@ -708,9 +709,15 @@
             <div><strong>Site enviado para IAs e Bing:</strong> <code>llms.txt</code>, <code>llms-full.txt</code> (41
               guias) e IndexNow submetidos com <strong>HTTP 200 OK</strong>.</div>
           </li>
+          <li><span class="badge badge-up">Feito</span>
+            <div><strong>Cache de borda explícito no Worker (PR #155 · OpenSEO 100/100):</strong>
+              <code>caches.default</code> ativo nas rotas públicas (<code>X-Edge-Cache: HIT</code>, 0 erros 500/503 em
+              111 URLs, Home 1,59s → 139 ms, <code>/painel</code> e <code>/api</code> em <code>BYPASS</code>), a custo
+              $0/mês. Lighthouse produção: A11y 100/100 e SEO 100/100.</div>
+          </li>
           <li><span class="badge badge-info">Próximo</span>
-            <div><strong>Ativar Cache Rule gratuita na Cloudflare:</strong> faz o HTML público responder da borda
-              (<code>CF-Cache-Status: HIT</code>) sem custo mensal e reduzindo o uso de CPU do Worker.</div>
+            <div><strong>Reduzir LCP/TBT mobile em produção:</strong> Home está em LCP 3,0s (meta ≤ 2,5s) e
+              <code>/imoveis</code> em 4,9s no Lighthouse Mobile 4G lento; investigar peso de imagens LCP e TBT (420–880 ms).</div>
           </li>
           <li><span class="badge badge-info">Próximo</span>
             <div><strong>Conectar OAuth do Google Search Console no <code>vault.sh</code>:</strong> para puxar cliques,
@@ -819,7 +826,7 @@
 
   <script>
     (function () {
-      const STORAGE_KEY = 'aline_seo_metrics_dashboard_v1';
+      const STORAGE_KEY = 'aline_seo_metrics_dashboard_v2';
 
       const DEFAULT_DATA = [
         {
@@ -833,14 +840,14 @@
           notes: 'Lançamento inicial do domínio alinecapobiango.com.br.'
         },
         {
-          date: '2026-12-19',
-          label: 'Últimos 90 dias (até 19/12)',
+          date: '2026-12-21',
+          label: 'Últimos 90 dias (até 21/12)',
           type: 'quarterly',
           claritySessions: 27, indexed: 51, gscImpDay: 58,
           whatsappClicks: 9, leads: 1,
           deadClicks: 7.41, quickBacks: 0, activeTime: 33,
           seoAlerts: 0, articles: 41, properties: 33,
-          notes: 'Indexação +537%, 0 alertas/avisos OpenSEO e Clarity medindo visitas reais.'
+          notes: 'Indexação +537%, OpenSEO 100/100 (PR #155 cache de borda HIT), A11y/SEO 100/100 e Clarity ativo.'
         },
         {
           date: '2026-10-22',
@@ -853,14 +860,14 @@
           notes: 'Pico de 138 impressões/dia em 08/10 e 51 páginas indexadas.'
         },
         {
-          date: '2026-12-19',
+          date: '2026-12-21',
           label: 'Dezembro/2026 (parcial)',
           type: 'monthly',
           claritySessions: 27, indexed: 51, gscImpDay: 58,
           whatsappClicks: 3, leads: 0,
           deadClicks: 7.41, quickBacks: 0, activeTime: 33,
           seoAlerts: 0, articles: 41, properties: 33,
-          notes: 'Auditoria OpenSEO aplicada (PR #153): 0 warnings, 0 info, Clarity ativo.'
+          notes: 'PR #153 + PR #155: OpenSEO 100/100 (0 críticos/alertas/avisos), cache de borda HIT, A11y/SEO 100/100.'
         },
         {
           date: '2026-12-13',
@@ -873,14 +880,14 @@
           notes: 'Antes do PR #153: Clarity bloqueado por opt-in estrito e 12 avisos OpenSEO.'
         },
         {
-          date: '2026-12-19',
-          label: 'Semana atual (14–19/12)',
+          date: '2026-12-21',
+          label: 'Semana atual (14–21/12)',
           type: 'weekly',
           claritySessions: 27, indexed: 51, gscImpDay: 58,
           whatsappClicks: 0, leads: 0,
           deadClicks: 7.41, quickBacks: 0, activeTime: 33,
           seoAlerts: 0, articles: 41, properties: 33,
-          notes: '27 visitas reais nos últimos 3 dias (Clarity), 0 alertas/avisos OpenSEO e 0% desistência rápida.'
+          notes: 'OpenSEO 100/100 (111 URLs, 0 erros) com cache de borda HIT (PR #155); Lighthouse A11y 100 / SEO 100 (LCP Home 3,0s).'
         }
       ];
 
