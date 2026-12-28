@@ -559,7 +559,7 @@
         <h1>Painel SEO <span>Aline Capobiango</span></h1>
         <p>Visitas reais, Google, Bing/IAs e conversões no WhatsApp — alinecapobiango.com.br</p>
       </div>
-      <div class="updated-pill">Atualizado em 21/12/2026</div>
+      <div class="updated-pill">Atualizado em 28/12/2026</div>
     </div>
   </header>
 
@@ -568,26 +568,24 @@
       <h2>Resumo da semana em 30 segundos</h2>
       <ul class="summary-list">
         <li><span class="dot" style="background:var(--green);"></span>
-          <div><strong>Visitas reais voltaram a ser medidas no Clarity:</strong> após ativarmos o modo cookieless
-            alinhado à LGPD, saímos de <strong>0 para 27 visitas humanas reais</strong> nos últimos 3 dias
-            (21 PC / 6 Mobile), com <strong>0% de desistência rápida</strong> e <strong>0 erros de JavaScript</strong>.
+          <div><strong>Engajamento dobrou no Clarity e Google já traz tráfego real:</strong> nos últimos 3 dias foram
+            <strong>12 visitas humanas reais</strong> (<strong>83% celular</strong> · <strong>33% vindas do Google</strong>),
+            com <strong>2,17 páginas/sessão</strong> (era 1,04), <strong>60,4% de rolagem</strong> (era 25,9%),
+            <strong>51s ativo</strong> e <strong>1 novo clique no WhatsApp nos últimos 7 dias</strong> (total histórico: 10).
           </div>
         </li>
         <li><span class="dot" style="background:var(--green);"></span>
-          <div><strong>OpenSEO 100/100, cache de borda HIT e TBT reduzido (PR #155 + PR #157 · custo $0):</strong>
-            cache explícito via <code>caches.default</code> ativo nas rotas públicas, <code>/manifest.webmanifest</code> e
-            <code>/robots.txt</code> (<strong>41–73 ms</strong> no <code>HIT</code>), zerando os 14 erros 500/503
-            (<strong>111/111 URLs</strong>, 0 críticos, 0 alertas, 0 avisos) e os erros de console da Home. Com
-            <code>gtag.js</code> adiado e slides 2–3 pós-LCP, o Lighthouse Mobile cravou <strong>A11y 100</strong>,
-            <strong>SEO 100</strong> e <strong>CLS 0</strong> nas 4 rotas (<code>/sobre</code> Perf 86 / LCP 2,8s;
-            <code>/blog/*</code> Perf 78; <code>/imoveis</code> Perf 71; Home Perf 68 / LCP 4,2s em medição única).
+          <div><strong>OpenSEO em 96/100 em 114 URLs (+3 novos guias no ar):</strong> <strong>0 alertas</strong> e
+            <strong>0 avisos informativos</strong>, com cache de borda Cloudflare respondendo <code>HIT</code> em
+            <code>/</code>, <code>/imoveis</code>, <code>/blog/*</code> e <code>/sitemap.xml</code>. Os 3 HTTP 500
+            apontados na varredura ocorreram em cold misses de posts do blog (2 já retornaram 200 no reteste; só
+            <code>iptu-2026-em-atraso-volta-redonda</code> deu 503 transitório).
           </div>
         </li>
         <li><span class="dot" style="background:var(--accent);"></span>
-          <div><strong>Gatilho de investimento (Cloudflare Workers Paid):</strong> com ~9 visitas/dia hoje e
-            <strong>3 cliques no WhatsApp nos últimos 30 dias</strong>, o cache de borda explícito mantém o plano
-            gratuito ($0/mês) atendendo com folga. Só considerar Workers Paid ($5/mês) quando passar de
-            <strong>50–100 visitas/dia</strong> ou houver campanha paga ativa.
+          <div><strong>Crescimento editorial sem custo fixo ($0/mês):</strong> subimos de <strong>41 para 44 guias</strong>
+            no blog (+3 artigos em dezembro) e <strong>33 imóveis conferidos</strong> no ar. Mantemos o plano gratuito
+            da Cloudflare até bater <strong>50–100 visitas/dia</strong> ou ativar campanhas pagas.
           </div>
         </li>
       </ul>
@@ -639,7 +637,7 @@
     <div class="two-col" style="margin-top:20px;">
       <section class="panel" style="margin-bottom:0;">
         <h2>Páginas mais acessadas (Clarity · últimos 3 dias)</h2>
-        <p class="subtitle">Leitura ao vivo de pessoas reais (bots excluídos) em 19/12/2026</p>
+        <p class="subtitle">Leitura ao vivo de pessoas reais (bots excluídos · 83% Mobile) em 28/12/2026</p>
         <div class="table-scroll">
           <table>
             <thead>
@@ -653,41 +651,31 @@
               <tr>
                 <td><code>/</code> (Página inicial)</td>
                 <td>Home</td>
-                <td class="num"><span class="badge badge-up">16 visitas</span></td>
-              </tr>
-              <tr>
-                <td><code>/blog/financiamento-caixa-volta-redonda-passo-a-passo</code></td>
-                <td>Guia CAIXA</td>
-                <td class="num"><span class="badge badge-info">2 visitas</span></td>
-              </tr>
-              <tr>
-                <td><code>/blog/morar-no-jardim-belvedere-volta-redonda</code></td>
-                <td>Guia Bairro</td>
-                <td class="num"><span class="badge badge-info">2 visitas</span></td>
-              </tr>
-              <tr>
-                <td><code>/blog/morar-no-roma-volta-redonda</code></td>
-                <td>Guia Bairro</td>
-                <td class="num"><span class="badge badge-info">2 visitas</span></td>
-              </tr>
-              <tr>
-                <td><code>/blog/morar-no-santa-teresa-volta-redonda</code></td>
-                <td>Guia Bairro</td>
-                <td class="num"><span class="badge badge-info">2 visitas</span></td>
-              </tr>
-              <tr>
-                <td><code>/blog/morar-no-volta-grande-volta-redonda</code></td>
-                <td>Guia Bairro</td>
-                <td class="num"><span class="badge badge-info">2 visitas</span></td>
+                <td class="num"><span class="badge badge-up">6 visitas</span></td>
               </tr>
               <tr>
                 <td><code>/imoveis</code> (Catálogo completo)</td>
                 <td>Catálogo</td>
+                <td class="num"><span class="badge badge-up">4 visitas</span></td>
+              </tr>
+              <tr>
+                <td><code>/blog/morar-em-pinheiral-rj</code></td>
+                <td>Guia Cidade</td>
+                <td class="num"><span class="badge badge-info">2 visitas</span></td>
+              </tr>
+              <tr>
+                <td><code>/imoveis/venda/volta-redonda/jardim-belvedere</code></td>
+                <td>Faceta VR</td>
+                <td class="num"><span class="badge badge-info">2 visitas</span></td>
+              </tr>
+              <tr>
+                <td><code>/imoveis/ali-2026-0008</code></td>
+                <td>Imóvel</td>
                 <td class="num"><span class="badge badge-neutral">1 visita</span></td>
               </tr>
               <tr>
-                <td><code>/imoveis/venda/volta-redonda</code></td>
-                <td>Faceta VR</td>
+                <td><code>/imoveis/ali-2026-0017</code></td>
+                <td>Imóvel</td>
                 <td class="num"><span class="badge badge-neutral">1 visita</span></td>
               </tr>
             </tbody>
@@ -700,33 +688,22 @@
         <p class="subtitle">Acompanhamento direto do plano de crescimento de alinecapobiango.com.br</p>
         <ul class="checklist">
           <li><span class="badge badge-up">Feito</span>
-            <div><strong>Auditoria OpenSEO 100% aplicada (PR #153):</strong> 0 warnings e 0 avisos informativos; 13
-              imóveis higienizados no Supabase; 6 redirecionamentos 308 ativos e Acessibilidade 100.</div>
+            <div><strong>Cache de borda em <code>HIT</code> (PR #155 + #157 · $0/mês):</strong> <code>/</code>,
+              <code>/imoveis</code>, <code>/blog/*</code> e <code>/sitemap.xml</code> respondendo da borda Cloudflare,
+              A11y 100, SEO 100 e CLS 0.</div>
           </li>
           <li><span class="badge badge-up">Feito</span>
-            <div><strong>Microsoft Clarity destravado:</strong> modo Consent V2 cookieless pós-LCP subiu a visibilidade
-              de 0 para <strong>27 visitas humanas reais</strong> em 3 dias (87s tempo médio, 0% rage/quickback).</div>
+            <div><strong>+3 novos guias no ar (total: 44):</strong> incluindo IPTU 2026 em atraso e decisão de compra
+              na virada do ano, levando o sitemap a <strong>114 URLs</strong>.</div>
           </li>
           <li><span class="badge badge-up">Feito</span>
-            <div><strong>Site enviado para IAs e Bing:</strong> <code>llms.txt</code>, <code>llms-full.txt</code> (41
-              guias) e IndexNow submetidos com <strong>HTTP 200 OK</strong>.</div>
-          </li>
-          <li><span class="badge badge-up">Feito</span>
-            <div><strong>Cache de borda explícito no Worker (PR #155 · OpenSEO 100/100):</strong>
-              <code>caches.default</code> ativo nas rotas públicas (<code>X-Edge-Cache: HIT</code>, 0 erros 500/503 em
-              111 URLs, Home 1,59s → 48 ms quente, <code>/painel</code> e <code>/api</code> em <code>BYPASS</code>), a custo
-              $0/mês.</div>
-          </li>
-          <li><span class="badge badge-up">Feito</span>
-            <div><strong>TBT reduzido e console zerado (PR #157):</strong> <code>/manifest.webmanifest</code> e
-              <code>/robots.txt</code> em <code>HIT</code> (<code>ConsoleErrs=0</code>), <code>gtag.js</code> adiado e
-              slides 2–3 pós-LCP. Lighthouse produção: A11y 100, SEO 100, CLS 0 e BP 79 nas 4 rotas; TBT −60 a −530 ms
-              (<code>/sobre</code> Perf 86, <code>/blog/*</code> 78, <code>/imoveis</code> 71, <code>/</code> 68).</div>
+            <div><strong>Tráfego orgânico e conversão real:</strong> 4 de 12 sessões (33%) vieram de
+              <code>www.google.com</code> nos últimos 3 dias, com <strong>1 clique no WhatsApp (7d)</strong> e
+              <strong>10 no total</strong>.</div>
           </li>
           <li><span class="badge badge-info">Próximo</span>
-            <div><strong>Otimizar LCP mobile da Home e de <code>/imoveis</code> (opcional):</strong> em medição única,
-              Home oscilou em LCP 4,2s (slide 1 com 163 KB via <code>/_next/image</code>) e <code>/imoveis</code> em 4,7s;
-              só priorizar após volume real de acessos justificar.</div>
+            <div><strong>Revalidar 3 posts com 500/503 transitório:</strong> 2 já responderam HTTP 200 no reteste;
+              monitorar <code>iptu-2026-em-atraso-volta-redonda</code> na próxima rodada semanal (<strong>04/01/2027</strong>).</div>
           </li>
           <li><span class="badge badge-info">Próximo</span>
             <div><strong>Conectar OAuth do Google Search Console no <code>vault.sh</code>:</strong> para puxar cliques,
@@ -819,7 +796,7 @@
           <div class="field"><label for="fSeoAlerts">Alertas + Avisos OpenSEO</label><input type="number"
               id="fSeoAlerts" min="0" value="0"></div>
           <div class="field"><label for="fArticles">Guias publicados no blog</label><input type="number" id="fArticles"
-              min="0" value="41"></div>
+              min="0" value="44"></div>
           <div class="field"><label for="fProperties">Imóveis ativos no catálogo</label><input type="number"
               id="fProperties" min="0" value="33"></div>
           <div class="field full"><label for="fNotes">Resumo curto</label><textarea id="fNotes" rows="2"></textarea>
@@ -835,7 +812,7 @@
 
   <script>
     (function () {
-      const STORAGE_KEY = 'aline_seo_metrics_dashboard_v3';
+      const STORAGE_KEY = 'aline_seo_metrics_dashboard_v4';
 
       const DEFAULT_DATA = [
         {
@@ -849,14 +826,14 @@
           notes: 'Lançamento inicial do domínio alinecapobiango.com.br.'
         },
         {
-          date: '2026-12-21',
-          label: 'Últimos 90 dias (até 21/12)',
+          date: '2026-12-28',
+          label: 'Últimos 90 dias (até 28/12)',
           type: 'quarterly',
-          claritySessions: 27, indexed: 51, gscImpDay: 58,
-          whatsappClicks: 9, leads: 1,
-          deadClicks: 7.41, quickBacks: 0, activeTime: 33,
-          seoAlerts: 0, articles: 41, properties: 33,
-          notes: 'Indexação +537%, OpenSEO 100/100 (PR #155 + PR #157), HIT 41–73 ms, A11y/SEO 100, CLS 0 e Clarity ativo.'
+          claritySessions: 12, indexed: 51, gscImpDay: 58,
+          whatsappClicks: 10, leads: 1,
+          deadClicks: 8.33, quickBacks: 16.67, activeTime: 51,
+          seoAlerts: 3, articles: 44, properties: 33,
+          notes: 'OpenSEO 96/100 em 114 URLs, CF-Cache HIT, 44 guias e 10 cliques históricos no WhatsApp.'
         },
         {
           date: '2026-10-22',
@@ -870,17 +847,27 @@
         },
         {
           date: '2026-12-21',
-          label: 'Dezembro/2026 (parcial)',
+          label: 'Dezembro/2026 (até 21/12)',
           type: 'monthly',
           claritySessions: 27, indexed: 51, gscImpDay: 58,
           whatsappClicks: 3, leads: 0,
           deadClicks: 7.41, quickBacks: 0, activeTime: 33,
           seoAlerts: 0, articles: 41, properties: 33,
-          notes: 'PR #153 + PR #155 + PR #157: OpenSEO 100/100, HIT 41–73 ms, ConsoleErrs=0, TBT −60 a −530 ms, A11y/SEO 100, CLS 0.'
+          notes: 'PR #153 + PR #155 + PR #157: OpenSEO 100/100, HIT 41–73 ms, ConsoleErrs=0, TBT −60 a −530 ms.'
+        },
+        {
+          date: '2026-12-28',
+          label: 'Dezembro/2026 (fechamento 28/12)',
+          type: 'monthly',
+          claritySessions: 12, indexed: 51, gscImpDay: 58,
+          whatsappClicks: 2, leads: 0,
+          deadClicks: 8.33, quickBacks: 16.67, activeTime: 51,
+          seoAlerts: 3, articles: 44, properties: 33,
+          notes: 'OpenSEO 96/100 (0 warnings, 0 info), 44 guias, 83% mobile e 33% Google orgânico.'
         },
         {
           date: '2026-12-13',
-          label: 'Semana anterior (até 13/12)',
+          label: 'Semana 1 (até 13/12)',
           type: 'weekly',
           claritySessions: 0, indexed: 51, gscImpDay: 58,
           whatsappClicks: 0, leads: 0,
@@ -890,13 +877,23 @@
         },
         {
           date: '2026-12-21',
-          label: 'Semana atual (14–21/12)',
+          label: 'Semana anterior (14–21/12)',
           type: 'weekly',
           claritySessions: 27, indexed: 51, gscImpDay: 58,
           whatsappClicks: 0, leads: 0,
           deadClicks: 7.41, quickBacks: 0, activeTime: 33,
           seoAlerts: 0, articles: 41, properties: 33,
-          notes: 'PR #155 + PR #157: OpenSEO 100/100, manifest/robots HIT, ConsoleErrs=0, TBT −60 a −530 ms; LH Perf /sobre 86, /blog 78, /imoveis 71, / 68 (A11y/SEO 100, CLS 0).'
+          notes: 'PR #155 + PR #157: OpenSEO 100/100, manifest/robots HIT, ConsoleErrs=0, A11y/SEO 100.'
+        },
+        {
+          date: '2026-12-28',
+          label: 'Semana atual (21–28/12)',
+          type: 'weekly',
+          claritySessions: 12, indexed: 51, gscImpDay: 58,
+          whatsappClicks: 1, leads: 0,
+          deadClicks: 8.33, quickBacks: 16.67, activeTime: 51,
+          seoAlerts: 3, articles: 44, properties: 33,
+          notes: 'OpenSEO 96/100 (114 URLs), 2,17 págs/sessão, 60,4% scroll, 83% mobile e 1 clique WhatsApp (7d).'
         }
       ];
 
